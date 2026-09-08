@@ -5,11 +5,11 @@
 
 const STORAGE_KEY = 'portal_current_student';
 
-// Default initial student record matching screenshot
+// Default initial student record
 const DEFAULT_STUDENT = {
-  name: 'Rohan H',
-  regNo: '123456789',
-  email: 'hrohanbtech24@ced.alliance.edu.in',
+  name: 'Adhithya KN',
+  regNo: '241110210705',
+  email: 'kadhithyabtech24@ced.alliance.edu.in',
   course: 'Computer Science and Engineering'
 };
 
@@ -48,7 +48,13 @@ function loadAndDisplayStudent() {
 
   if (saved) {
     try {
-      student = JSON.parse(saved);
+      const parsed = JSON.parse(saved);
+      if (parsed.name === 'Rohan H' || !parsed.name) {
+        student = DEFAULT_STUDENT;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_STUDENT));
+      } else {
+        student = parsed;
+      }
     } catch (e) {
       student = DEFAULT_STUDENT;
     }
