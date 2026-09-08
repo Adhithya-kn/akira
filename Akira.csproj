@@ -10,7 +10,7 @@
   <Target Name="pipelinePreDeployCopyAllFilesToOneFolder">
     <MakeDir Directories="$(_PackageTempDir)" />
     <ItemGroup>
-      <WebFiles Include="index.html;styles.css;app.js;web.config;README.md;.gitignore" />
+      <WebFiles Include="index.html;styles.css;app.js;web.config;README.md;.gitignore;hostingstart.html" />
     </ItemGroup>
     <Copy SourceFiles="@(WebFiles)" DestinationFolder="$(_PackageTempDir)" SkipUnchangedFiles="true" />
   </Target>
